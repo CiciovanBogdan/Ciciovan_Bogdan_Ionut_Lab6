@@ -1,0 +1,50 @@
+﻿@using Ciciovan_Bogdan_Ionut_Lab6
+@model MovieRatingData
+@{
+    ViewData["Title"] = "Movie Recommendation";
+}
+
+<h2>Movie Recommendation System</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Recommend" method="post">
+            <div class="form-group">
+                <label for="userId">User ID:</label>
+                <input type="number" class="form-control" id="userId" name="userId" required min="1" step="1" />
+            </div>
+            <div class="form-group">
+                <label for="movieId">Movie ID:</label>
+                <input type="number" class="form-control" id="movieId" name="movieId" required min="1" step="1" />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-primary">Get Recommendation</button>
+        </form>
+    </div>
+
+    @if (ViewBag.Score != null)
+    {
+        <div class="col-md-6">
+            <h3>Result</h3>
+            <p><strong>User ID:</strong> @ViewBag.UserId</p>
+            <p><strong>Movie ID:</strong> @ViewBag.MovieId</p>
+            <p><strong>Predicted Rating:</strong> @String.Format("{0:F2}", ViewBag.Score) / 5.0</p>
+
+            <hr />
+
+            @if (ViewBag.IsRecommended)
+            {
+                <div class="alert alert-success">
+                    <strong>Recommended!</strong> This movie is recommended for this user (score > 3.5).
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    <strong>Not Recommended.</strong> This movie is not recommended for this user (score ≤ 3.5).
+                </div>
+            }
+        </div>
+    }
+</div>
